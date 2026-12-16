@@ -2,7 +2,7 @@
 
 회사 제공 자료를 바탕으로 만든 한국어·영어 정적 기업 홈페이지입니다. 전기공사, 기계가스설비공사, 구조물해체·비계공사, 전문소방시설공사와 제조·납품의 5개 사업영역을 소개합니다. 공사업 등록은 4종이며 제조·납품은 별도 사업영역입니다.
 
-**운영 주소: https://dw-tec.co.kr**. 2026-11-02에 한국어·영어 홈의 HTTPS 응답과 GitHub Pages 도메인 설정을 확인했습니다. 현재 배포와 과거 개편의 검증 기록은 [최종 보고서](FINAL_REPORT.md)에서 구분합니다.
+[한국어 홈페이지](https://dw-tec.co.kr/) · [영어 홈페이지](https://dw-tec.co.kr/en/) · [배포 이력](https://github.com/GimoXagros/dw-tec-website/actions/workflows/deploy.yml) · [개편 및 운영 점검 기록](FINAL_REPORT.md)
 
 ## 실행과 검증
 
@@ -26,7 +26,9 @@ npm run test:smoke
 npm audit
 ```
 
-`npm run validate`는 포맷부터 브라우저 테스트까지 순서대로 실행합니다. Linux CI에서는 `npx playwright install --with-deps chromium`으로 브라우저 실행에 필요한 시스템 패키지를 준비합니다. 개발 중 Astro 사용 통계를 원하지 않으면 `ASTRO_TELEMETRY_DISABLED=1` 환경변수를 사용합니다. 홈페이지 방문자 추적과는 별개입니다.
+`npm run validate`는 포맷, 린트, 타입, 빌드, 링크, 공개 파일 안전성, 브라우저 테스트를 순서대로 실행합니다. Git 이력 검사(`npm run test:history`)와 의존성 감사(`npm audit`)는 따로 실행합니다. GitHub Actions에서는 `npm audit --audit-level=high`로 위험도가 높음 이상인 취약점이 발견되면 배포를 중단합니다.
+
+Linux CI에서는 `npx playwright install --with-deps chromium`으로 브라우저 실행에 필요한 시스템 패키지를 준비합니다. 개발 중 Astro 사용 통계를 원하지 않으면 `ASTRO_TELEMETRY_DISABLED=1` 환경변수를 사용합니다. 홈페이지 방문자 추적과는 별개입니다.
 
 ## 기술 구성
 
