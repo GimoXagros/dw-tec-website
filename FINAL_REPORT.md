@@ -1,13 +1,12 @@
 # DW-TEC 기업형 홈페이지 개편 최종 보고서
 
-## 현재 운영 상태 — 2026-11-02 확인
+## 2026-12-16 운영 점검
 
-- 기본 브랜치 `main`: `c43831c2e764c3e1089fa2b1fa49aa4c58bb2f9f`.
-- 최근 웹 변경: [PR #41](https://github.com/GimoXagros/dw-tec-website/pull/41)의 성능 개선. [Pages 배포](https://github.com/GimoXagros/dw-tec-website/actions/runs/40657251623)와 [품질 검사](https://github.com/GimoXagros/dw-tec-website/actions/runs/40657251691)는 성공했다.
+- [PR #65](https://github.com/GimoXagros/dw-tec-website/pull/65)로 의존성을 갱신한 `main` 커밋 `18605d239b40e5c1980db18162d13e31d0cb0b0d`의 [Pages 배포](https://github.com/GimoXagros/dw-tec-website/actions/runs/49470079821)와 [품질 검사](https://github.com/GimoXagros/dw-tec-website/actions/runs/49470079829)가 모두 성공했다.
 - GitHub Pages 도메인은 `dw-tec.co.kr`, HTTPS 강제 설정은 활성 상태다. 이번 문서 점검에서 한국어·영어 홈의 HTTPS 200 응답을 확인했다.
-- 현재 사업영역은 5개이며 등록 공사업은 4종이다. Node.js는 `.nvmrc`의 24.22.1, Astro는 `package.json`의 7.4.2를 기준으로 한다.
+- 사업영역은 5개이며 등록 공사업은 4종이다. 점검 당시 Node.js 버전은 24.22.1, Astro 버전은 7.4.13이었다.
 
-아래는 2026-09-02·09-04 개편 당시의 기록이다. 당시 커밋·페이지 수·검사 수·성능 수치와 롤백 예시는 현재 버전의 새 검증이나 현재 장애의 복구 명령으로 사용하지 않는다. 현재 복구 절차는 [배포 안내](docs/deployment.md)를 따른다. 이번 문서 점검에서는 Lighthouse·브라우저 회귀·실물 기기 검사를 다시 실행하지 않았다.
+아래는 2026-09-02·09-04 개편 당시의 기록이다. 커밋·페이지 수·검사 수·성능 수치와 롤백 예시는 해당 시점에만 적용된다. 현재 복구 절차는 [배포 안내](docs/deployment.md)를 따른다.
 
 ## 2026-09-04 한·영 사이트 및 공개 콘텐츠 조정 — 운영 배포 완료
 
