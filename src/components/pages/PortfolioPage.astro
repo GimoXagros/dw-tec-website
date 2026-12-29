@@ -87,10 +87,12 @@ const tabNames = ko
                   <h2 id={`heading-${b.slug}`}>{tabNames[i]}</h2>
                 </>
               </div>
-              <p class="project-record-count">
-                {records.length}
-                <span>{ko ? "개 내역" : "entries"}</span>
-              </p>
+              {records.length > 0 && (
+                <p class="project-record-count">
+                  {records.length}
+                  <span>{ko ? "건" : "entries"}</span>
+                </p>
+              )}
             </div>
             {records.length === 0 ? (
               <p class="project-empty">
@@ -117,20 +119,44 @@ const tabNames = ko
                         ? "연도별 신고 실적 기준 · 금액은 표시된 신고연도의 실적입니다."
                         : "Annual reporting basis · Values relate to the reporting year shown."}
                 </p>
-                <p class="project-units">{ko ? "금액 단위: 백만원" : "Amounts: KRW million"}</p>
-                <p class="project-scroll-hint">
-                  {ko
-                    ? "표를 좌우로 밀면 기간과 금액을 확인할 수 있습니다. →"
-                    : "Scroll the table horizontally to see periods and amounts. →"}
-                </p>
+                <div class="project-tools">
+                  <div class="record-filter" hidden>
+                    <label>
+                      <span class="sr-only">
+                        {ko ? "수행 내역, 발주처, 연도로 검색" : "Search by scope, client or year"}
+                      </span>
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="M15 15l6 6" />
+                      </svg>
+                      <input
+                        type="search"
+                        autocomplete="off"
+                        placeholder={ko ? "내역·발주처·연도" : "Scope, client, year"}
+                      />
+                    </label>
+                    <button type="button" disabled>
+                      {ko ? "초기화" : "Reset"}
+                    </button>
+                  </div>
+                  <p class="project-units">{ko ? "금액 단위: 백만원" : "Amounts: KRW million"}</p>
+                </div>
+                <p role="status" class="filter-status"></p>
                 {tableGroups.map(({ label, delivery, rows }) => (
                   <>
                     {label && <h3 class="project-table-heading">{label}</h3>}
                     <div
                       class="project-table-wrap"
-                      tabindex="0"
                       role="region"
-                      aria-label={`${label || tabNames[i]} ${ko ? "상세내역 표, 작은 화면에서 좌우 스크롤" : "records table; scroll horizontally on smaller screens"}`}
+                      aria-label={`${label || tabNames[i]} ${ko ? "상세내역 표" : "records table"}`}
                     >
                       <table class={`project-table${manufacturing ? " project-table-supply" : ""}`}>
                         <caption class="sr-only">
@@ -197,13 +223,41 @@ const tabNames = ko
                           {rows.map((record) => (
                             <tr data-basis={record.basis}>
                               {!manufacturing && (
-                                <td class="project-year">
+                                <td
+                                  class="project-year"
+                                  data-label={
+                                    ko
+                                      ? hasCompleted
+                                        ? "기준연도"
+                                        : "신고연도"
+                                      : hasCompleted
+                                        ? "Year"
+                                        : "Reporting year"
+                                  }
+                                >
                                   <span>{record.reportYear}</span>
                                 </td>
                               )}
                               <th scope="row">{ko ? record.titleKo : record.titleEn}</th>
-                              <td>{ko ? record.clientKo : record.clientEn}</td>
-                              <td class="project-period">
+                              <td data-label={ko ? "발주·계약 상대" : "Client"}>
+                                {ko ? record.clientKo : record.clientEn}
+                              </td>
+                              <td
+                                class="project-period"
+                                data-label={
+                                  manufacturing
+                                    ? delivery
+                                      ? ko
+                                        ? "납품일"
+                                        : "Delivery date"
+                                      : ko
+                                        ? "계약일–납품기한"
+                                        : "Contract–deadline"
+                                    : ko
+                                      ? "공사기간"
+                                      : "Period"
+                                }
+                              >
                                 {manufacturing ? record.period : workMonths(record.period)}
                                 {record.period === "2025" && (
                                   <small>
@@ -213,7 +267,10 @@ const tabNames = ko
                                   </small>
                                 )}
                               </td>
-                              <td class="project-amount">
+                              <td
+                                class="project-amount"
+                                data-label={ko ? "금액 (백만원)" : "Value (KRW million)"}
+                              >
                                 {record.million.toLocaleString(ko ? "ko-KR" : "en-US")}
                               </td>
                             </tr>

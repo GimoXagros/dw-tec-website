@@ -12,6 +12,7 @@ export function initProjectTabs() {
     panels[index].setAttribute("role", "tabpanel");
     panels[index].setAttribute("aria-labelledby", tab.id);
     panels[index].tabIndex = 0;
+    initRecordFilter(panels[index]);
   });
   function select(index: number, updateHash = false) {
     tabs.forEach((tab, i) => {
@@ -48,4 +49,56 @@ export function initProjectTabs() {
   });
   window.addEventListener("hashchange", fromHash);
   fromHash();
+}
+
+function initRecordFilter(panel: HTMLElement) {
+  const filter = panel.querySelector<HTMLElement>(".record-filter");
+  const input = filter?.querySelector("input");
+  const reset = filter?.querySelector("button");
+  const status = panel.querySelector<HTMLElement>(".filter-status");
+  if (!filter || !input || !reset || !status) return;
+  const ko = document.documentElement.lang === "ko";
+  const groups = [...panel.querySelectorAll<HTMLElement>(".project-table-wrap")].map((wrap) => ({
+    wrap,
+    heading: wrap.previousElementSibling,
+    rows: [...wrap.querySelectorAll<HTMLTableRowElement>("tbody tr")].map((row) => ({
+      row,
+      text: [...row.cells]
+        .filter((cell) => !cell.classList.contains("project-amount"))
+        .map((cell) => cell.textContent)
+        .join(" ")
+        .toLowerCase(),
+    })),
+  }));
+  const update = () => {
+    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const { wrap, heading, rows } of groups) {
+      const before = count;
+      for (const { row, text } of rows) {
+        row.hidden = !terms.every((term) => text.includes(term));
+        if (!row.hidden) count++;
+      }
+      wrap.hidden = before === count;
+      if (heading instanceof HTMLHeadingElement) heading.hidden = wrap.hidden;
+    }
+    reset.disabled = !input.value;
+    status.textContent = !terms.length
+      ? ""
+      : count
+        ? ko
+          ? `검색 결과 ${count}건`
+          : `${count} matching ${count === 1 ? "entry" : "entries"}`
+        : ko
+          ? "검색 결과가 없습니다. 다른 검색어를 입력해 주세요."
+          : "No results. Try another search.";
+  };
+  input.addEventListener("input", update);
+  reset.addEventListener("click", () => {
+    input.value = "";
+    update();
+    input.focus();
+  });
+  filter.hidden = false;
+  update();
 }
