@@ -413,11 +413,11 @@ test("manufacturing scope, factory facts and home field list are complete", asyn
   await page.goto("/");
   await expect(page.locator(".performance-lines > a")).toHaveCount(5);
   await expect(
-    page.locator('.performance-lines a[href="/business/fire-protection/"]'),
+    page.locator('.performance-lines a[href="/portfolio/#records-fire-protection"]'),
   ).toContainText("전문소방시설공사");
-  await expect(page.locator('.performance-lines a[href="/business/manufacturing/"]')).toContainText(
-    "제조 및 납품",
-  );
+  await expect(
+    page.locator('.performance-lines a[href="/portfolio/#records-manufacturing"]'),
+  ).toContainText("제조 및 납품");
   await expect(page.locator(".intro-photo img")).toHaveAttribute(
     "src",
     "/images/company-exterior.webp",
@@ -455,6 +455,8 @@ test("five business areas and four construction registrations remain distinct", 
   await page.goto("/");
   const stat = page.locator(".corporate-stats > div").filter({ hasText: "사업영역" });
   await expect(stat.locator("dd")).toHaveText("5개 분야");
+  await expect(page.locator(".registration-list li")).toHaveCount(4);
+  await expect(page.locator(".registration-list")).not.toContainText("제조");
   await expect(page.locator(".performance-lines > a")).toHaveCount(5);
   await page.goto("/company/capabilities/");
   await expect(page.locator(".registration-list > li")).toHaveCount(4);
@@ -504,11 +506,49 @@ test("portfolio tabs show verified records, value basis and keyboard navigation"
   }
 });
 
+test("home opens the chosen field and search keeps deliveries separate from contracts", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const base of ["/", "/en/"]) {
+    await page.goto(base);
+    await page.locator(".performance-lines > a").last().click();
+    await expect(page).toHaveURL(base + "portfolio/#records-manufacturing");
+    const panel = page.getByRole("tabpanel");
+    await expect(panel).toHaveAttribute("id", "records-manufacturing");
+    const search = page.getByRole("searchbox");
+    await search.fill(" 2026.01.23 kPs ");
+    await expect(panel.locator("tbody tr:visible")).toHaveCount(2);
+    await expect(panel.locator("table:visible")).toHaveCount(1);
+    await expect(panel.locator("h3:visible")).toHaveCount(1);
+    await search.fill("not-in-any-project");
+    await expect(panel.locator("table:visible")).toHaveCount(0);
+    await expect(panel.getByRole("status")).toContainText(base === "/" ? "없습니다" : "No results");
+    await panel.getByRole("button").click();
+    await expect(search).toBeFocused();
+    await expect(panel.locator("tbody tr:visible")).toHaveCount(15);
+    await expect(panel.locator("table:visible")).toHaveCount(2);
+    expect(
+      await panel
+        .locator(".project-table-wrap")
+        .first()
+        .evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBe(0);
+    await page.getByRole("tab").first().click();
+    await search.fill(base === "/" ? "감시설비용 2026" : "MONITORING-system 2026");
+    await expect(panel.locator("tbody tr:visible")).toHaveCount(1);
+    await expect(panel.locator("tbody tr:visible .project-amount")).toHaveText("21");
+    await page.getByRole("tab").nth(3).click();
+    await expect(search).toHaveCount(0);
+  }
+});
+
 test("portfolio records remain available without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/portfolio/");
   await expect(page.locator(".project-panel:visible")).toHaveCount(5);
+  await expect(page.getByRole("searchbox")).toHaveCount(0);
   await expect(page.locator(".project-table tbody tr")).toHaveCount(148);
   await context.close();
 });
