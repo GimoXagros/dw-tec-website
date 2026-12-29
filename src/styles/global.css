@@ -238,10 +238,12 @@ main:focus {
   background: var(--paper);
   color: var(--blue);
 }
-.nav-ready .submenu-open > .submenu,
-.nav-ready .has-submenu:focus-within > .submenu,
-.site-header:not(.nav-ready) .nav-item:is(:hover, :focus-within) > .submenu {
-  display: block;
+@media (min-width: 1024px) {
+  .nav-ready .submenu-open > .submenu,
+  .nav-ready .has-submenu:focus-within > .submenu,
+  .site-header:not(.nav-ready) .nav-item:is(:hover, :focus-within) > .submenu {
+    display: block;
+  }
 }
 .menu-button,
 .mobile-contact,
@@ -881,7 +883,7 @@ main:focus {
   margin-top: 18px;
   font-size: 13px;
 }
-@media screen and (max-width: 980px) {
+@media screen and (max-width: 1023px) {
   .project-tabs {
     grid-template-columns: 1fr 1fr;
   }
@@ -1177,6 +1179,9 @@ main:focus {
     --header-height: 76px;
     --header-compact: 68px;
   }
+  body {
+    overflow-wrap: anywhere;
+  }
   .brand img {
     width: 200px;
   }
@@ -1214,6 +1219,8 @@ main:focus {
   }
   .nav-ready .menu-button {
     display: grid;
+    min-height: 44px;
+    align-content: center;
     gap: 5px;
     background: none;
     border: 0;
@@ -1279,8 +1286,8 @@ main:focus {
     gap: 0 22px;
   }
   .nav-ready .submenu a {
-    font-size: 14px;
-    padding: 8px 0;
+    font-size: 15px;
+    padding: 10px 0;
     white-space: normal;
   }
   .nav-ready .submenu-toggle {
@@ -1302,7 +1309,8 @@ main:focus {
   }
   .mobile-language a {
     font-size: 15px;
-    padding: 6px 0;
+    padding: 10px 0;
+    min-width: 44px;
   }
   .mobile-language a[aria-current] {
     color: var(--blue);
@@ -1311,7 +1319,7 @@ main:focus {
   .mobile-contact {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 4px;
     padding-top: 25px;
   }
   .mobile-contact > span {
@@ -1322,6 +1330,11 @@ main:focus {
   }
   .mobile-contact > a {
     font-size: 17px;
+    padding-block: 8px;
+  }
+  .detail-grid .aside-panel {
+    position: static;
+    padding: 28px;
   }
   .page-hero .technical-mark {
     width: 150px;
@@ -1462,9 +1475,6 @@ main:focus {
   .aside-panel {
     padding: 28px;
   }
-  .detail-grid .aside-panel {
-    position: static;
-  }
   .portfolio-item h2 {
     font-size: 27px;
   }
@@ -1477,8 +1487,8 @@ main:focus {
     grid-column: 1/-1;
   }
   .footer-links a {
-    font-size: 13px;
-    padding-block: 4px;
+    font-size: 14px;
+    padding-block: 8px;
   }
   .footer-bottom {
     flex-wrap: wrap;

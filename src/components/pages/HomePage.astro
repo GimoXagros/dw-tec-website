@@ -34,16 +34,23 @@ const localCertifications = capabilities.certifications.map((c) => ({
   }
 >
   <section class="corporate-hero" aria-labelledby="hero-title">
-    <img
-      class="corporate-hero-image"
-      src="/images/plant-concept-1600.avif"
-      srcset="/images/plant-concept-800.avif 800w, /images/plant-concept-1600.avif 1600w"
-      sizes="100vw"
-      width="1600"
-      height="900"
-      alt={ko ? "산업 플랜트 전경" : "Industrial plant landscape"}
-      fetchpriority="high"
-    />
+    <picture>
+      <source
+        type="image/avif"
+        srcset="/images/plant-concept-800.avif 800w, /images/plant-concept-1600.avif 1600w"
+        sizes="100vw"
+      />
+      <img
+        class="corporate-hero-image"
+        src="/images/plant-concept-1600.webp"
+        srcset="/images/plant-concept-800.webp 800w, /images/plant-concept-1600.webp 1600w"
+        sizes="100vw"
+        width="1600"
+        height="900"
+        alt={ko ? "산업 플랜트 전경" : "Industrial plant landscape"}
+        fetchpriority="high"
+      />
+    </picture>
     <div class="container corporate-hero-content">
       <p class="corporate-kicker">DAEWON TECHNOLOGY</p>
       <h1 id="hero-title">
