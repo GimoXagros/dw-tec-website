@@ -528,12 +528,14 @@ test("home opens the chosen field and search keeps deliveries separate from cont
     await expect(search).toBeFocused();
     await expect(panel.locator("tbody tr:visible")).toHaveCount(15);
     await expect(panel.locator("table:visible")).toHaveCount(2);
-    expect(
-      await panel
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      const overflow = await panel
         .locator(".project-table-wrap")
-        .first()
-        .evaluate((el) => el.scrollWidth - el.clientWidth),
-    ).toBe(0);
+        .evaluateAll((tables) => tables.map((el) => el.scrollWidth - el.clientWidth));
+      expect(overflow, `${base} delivery and contract tables at ${width}px`).toEqual([0, 0]);
+    }
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.getByRole("tab").first().click();
     await search.fill(base === "/" ? "감시설비용 2026" : "MONITORING-system 2026");
     await expect(panel.locator("tbody tr:visible")).toHaveCount(1);

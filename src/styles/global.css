@@ -964,11 +964,13 @@ main:focus {
   }
   .project-table tbody td {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 0 12px;
     text-align: right;
-    white-space: normal;
     font-variant-numeric: tabular-nums;
+  }
+  .project-table td.project-period {
+    white-space: normal;
   }
   .project-table td::before {
     content: attr(data-label);
