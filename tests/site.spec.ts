@@ -136,6 +136,40 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
   });
 }
 
+test.describe("touch layouts", () => {
+  test.use({ isMobile: true, hasTouch: true, viewport: { width: 320, height: 568 } });
+
+  test("mobile menu keeps its layout on focus and after rotation", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".menu-button").tap();
+    const links = page.locator("#sub-business a");
+    const positions = () =>
+      links.evaluateAll((items: HTMLAnchorElement[]) =>
+        items.map((a) => [a.offsetLeft, a.offsetTop]),
+      );
+    const initial = await positions();
+    await links.nth(1).focus();
+    expect(await positions()).toEqual(initial);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await links.last().tap();
+    await expect(page).toHaveURL("/business/manufacturing/");
+  });
+
+  test("home actions fit on small portrait and landscape screens", async ({ page }) => {
+    for (const route of ["/", "/en/"]) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      for (const [width, height] of [
+        [320, 568],
+        [844, 390],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await expect(page.locator(".hero-actions")).toBeInViewport({ ratio: 1 });
+      }
+    }
+  });
+});
+
 test("mobile menu keyboard, close and navigation", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
@@ -528,7 +562,7 @@ test("home opens the chosen field and search keeps deliveries separate from cont
     await expect(search).toBeFocused();
     await expect(panel.locator("tbody tr:visible")).toHaveCount(15);
     await expect(panel.locator("table:visible")).toHaveCount(2);
-    for (const width of [375, 320]) {
+    for (const width of [375, 320, 981]) {
       await page.setViewportSize({ width, height: 812 });
       const overflow = await panel
         .locator(".project-table-wrap")
