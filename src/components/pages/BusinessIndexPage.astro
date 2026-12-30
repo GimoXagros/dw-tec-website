@@ -1,9 +1,11 @@
 ---
 import TechnicalMark from "../TechnicalMark.astro";
+import ServiceDrawing from "../ServiceDrawing.astro";
+import { projectRecords, type ProjectField } from "../../data/project-records";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageIntro from "../PageIntro.astro";
 import { businesses } from "../../data/company";
-import { businessDetailPath } from "../../i18n/routes";
+import { businessDetailPath, pathForKey } from "../../i18n/routes";
 import type { Locale } from "../../i18n/types";
 interface Props {
   locale: Locale;
@@ -22,38 +24,64 @@ const ko = locale === "ko";
   }
 >
   <PageIntro
+    editorial
     locale={locale}
     title={ko ? "사업영역" : "Business"}
     eyebrow="OUR BUSINESS"
     description={
       ko
         ? "4개 공사업과 등록 공장의 제조 역량을 연결해 발전·산업 플랜트의 시공·정비·납품을 수행합니다."
-        : "Four registered construction disciplines and factory capability connected for power and industrial plant construction, maintenance, and supply."
+        : "Four construction trades and our factory support plant installation, maintenance and supply."
     }
   />
   <div class="container page-content">
     <div class="service-grid">
-      {businesses.map((b) => (
-        <article class="service-box" data-reveal="up">
-          <>
-            <span class="eyebrow">
-              {b.number} / {b.shortEn}
-            </span>
-            <TechnicalMark kind={b.slug} />
-            <h2>{ko ? b.titleKo : b.titleEn}</h2>
-            <p>{ko ? b.summaryKo : b.summaryEn}</p>
-            <ul class="clean-list">
-              {(ko ? b.servicesKo : b.servicesEn).map((service) => (
-                <li>{service}</li>
-              ))}
-            </ul>
-            <a class="text-link" href={businessDetailPath(locale, b.slug)}>
-              {ko ? "수행 범위 자세히 보기" : "View detailed scope"}{" "}
-              <span aria-hidden="true">→</span>
-            </a>
-          </>
-        </article>
-      ))}
+      {businesses.map((b) => {
+        const count = projectRecords[b.slug as ProjectField].length;
+        return (
+          <details class="service-box">
+            <summary>
+              <span class="service-number">{b.number}</span>
+              <TechnicalMark kind={b.slug} />
+              <span>{ko ? b.titleKo : b.titleEn}</span>
+              <span class="service-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="service-content">
+              <ServiceDrawing kind={b.slug} label={b.shortEn} />
+              <div>
+                <p>{ko ? b.summaryKo : b.summaryEn}</p>
+                <ul class="clean-list">
+                  {(ko ? b.servicesKo : b.servicesEn).map((service) => (
+                    <li>{service}</li>
+                  ))}
+                </ul>
+                <div class="service-links">
+                  <a class="text-link" href={businessDetailPath(locale, b.slug)}>
+                    {ko ? "수행 범위" : "View scope"} <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    class="text-link"
+                    href={
+                      count
+                        ? pathForKey("portfolio", locale) + "#records-" + b.slug
+                        : pathForKey("contact", locale)
+                    }
+                  >
+                    {count
+                      ? ko
+                        ? `실적 ${count}건`
+                        : `${count} records`
+                      : ko
+                        ? "시공 문의"
+                        : "Contact us"}{" "}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </details>
+        );
+      })}
     </div>
     <section class="stack-section prose">
       <h2>

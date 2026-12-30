@@ -253,6 +253,14 @@ export const principles = z
       textEn: "We connect plan, execution, inspection, and handover records for traceable quality.",
     },
     {
+      english: "ENVIRONMENT",
+      titleKo: "환경을 고려한 작업",
+      titleEn: "Environmental Care",
+      textKo: "현장 작업이 주변 환경에 미치는 영향을 살피고 자원 사용을 관리합니다.",
+      textEn:
+        "We assess how site work affects the surrounding environment and manage resource use.",
+    },
+    {
       english: "TRUST",
       titleKo: "약속은 끝까지",
       titleEn: "Trust Through Completion",

@@ -2,13 +2,19 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageIntro from "../PageIntro.astro";
 import CompanyNav from "../CompanyNav.astro";
-import { company, principles } from "../../data/company";
+import { businesses, capabilities, company, principles } from "../../data/company";
 import type { Locale } from "../../i18n/types";
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const ko = locale === "ko";
+const metrics = [
+  [ko ? "설립연도" : "Founded", company.founded.slice(0, 4)],
+  [ko ? "사업 분야" : "Business areas", businesses.length],
+  [ko ? "ISO 인증" : "ISO certifications", capabilities.certifications.length],
+  [ko ? "제조시설 면적" : "Production area", "210㎡"],
+];
 ---
 
 <BaseLayout
@@ -21,6 +27,7 @@ const ko = locale === "ko";
   }
 >
   <PageIntro
+    editorial
     locale={locale}
     title={ko ? "회사소개" : "Company Overview"}
     eyebrow="ABOUT DW-TEC"
@@ -32,7 +39,23 @@ const ko = locale === "ko";
   />
   <div class="container page-content">
     <CompanyNav locale={locale} />
-    <section class="info-grid stack-section" data-reveal="up" aria-labelledby="company-overview">
+    <section
+      class="info-grid stack-section profile"
+      data-reveal="up"
+      aria-labelledby="company-overview"
+    >
+      <figure class="company-photo">
+        <img
+          class="wide-photo"
+          src="/images/company-exterior.webp"
+          width="1200"
+          height="676"
+          alt={ko ? "대원기술 사옥 외관" : "DAEWON TECHNOLOGY office exterior"}
+        />
+        <figcaption>
+          {ko ? "경상북도 울진군 · 대원기술 본사" : "DW-TEC headquarters · Uljin, Korea"}
+        </figcaption>
+      </figure>
       <div>
         <p class="eyebrow">COMPANY PROFILE</p>
         <h2 id="company-overview">
@@ -50,6 +73,20 @@ const ko = locale === "ko";
             </>
           )}
         </h2>
+        <dl class="profile-metrics">
+          {metrics.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+    <section class="stack-section profile-details">
+      <div>
+        <p class="eyebrow">COMPANY INFORMATION</p>
+        <h2>{ko ? "회사 개요" : "Company details"}</h2>
         <dl class="info-table">
           <div>
             <dt>{ko ? "회사명" : "Company"}</dt>
@@ -89,66 +126,75 @@ const ko = locale === "ko";
           </div>
         </dl>
       </div>
-      <div class="company-photo" data-reveal="image">
-        <img
-          class="wide-photo"
-          src="/images/company-exterior.webp"
-          width="1200"
-          height="676"
-          alt={ko ? "대원기술 사옥 외관" : "DAEWON TECHNOLOGY office exterior"}
-          loading="lazy"
-        />
-        <p class="note">
-          {ko ? "경상북도 울진군 소재 본사" : "Head office in Uljin, Gyeongsangbuk-do"}
+      <section class="prose ceo-message" data-reveal="up" aria-labelledby="ceo-message">
+        <p class="eyebrow">CEO MESSAGE</p>
+        <h2 id="ceo-message">
+          {ko ? (
+            <>
+              기본을 지키는 기술이
+              <br />
+              가장 강한 신뢰가 됩니다.
+            </>
+          ) : (
+            <>
+              Disciplined execution
+              <br />
+              builds lasting trust.
+            </>
+          )}
+        </h2>
+        <blockquote>
+          <p>
+            {ko
+              ? "안녕하십니까. 주식회사 대원기술 대표이사 김동현입니다."
+              : "Welcome. I am Kim Dong-hyun, CEO of DAEWON TECHNOLOGY."}
+          </p>
+          <p>
+            {ko
+              ? "대원기술은 발전·산업 플랜트 현장에서 요구되는 전기, 기계설비, 비계·구조물, 소방시설 분야와 등록 공장 기반의 제조·납품 역량을 바탕으로 성장해 왔습니다."
+              : "We have grown around the electrical, mechanical, scaffolding and structural, fire-protection, manufacturing, and supply capabilities required at power and industrial plants."}
+          </p>
+          <p>
+            {ko
+              ? "공사의 규모보다 안전과 품질의 기준을 먼저 생각합니다. 착공 전 위험요소를 확인하고, 시공 중 품질을 기록하며, 준공 후 결과까지 책임집니다."
+              : "We place safety and quality before project scale: risks are reviewed before mobilization, quality is documented during execution, and results are followed through to completion."}
+          </p>
+        </blockquote>
+        <p>
+          <strong>
+            {ko
+              ? `${company.name} 대표이사 ${company.representative}`
+              : `${company.englishName} CEO ${company.representative}`}
+          </strong>
         </p>
-      </div>
-    </section>
-    <section class="stack-section prose ceo-message" data-reveal="up" aria-labelledby="ceo-message">
-      <p class="eyebrow">CEO MESSAGE</p>
-      <h2 id="ceo-message">
-        {ko ? (
-          <>
-            기본을 지키는 기술이
-            <br />
-            가장 강한 신뢰가 됩니다.
-          </>
-        ) : (
-          <>
-            Disciplined execution
-            <br />
-            builds lasting trust.
-          </>
-        )}
-      </h2>
-      <p>
-        {ko
-          ? "안녕하십니까. 주식회사 대원기술 대표이사 김동현입니다."
-          : "Welcome. I am Kim Dong-hyun, CEO of DAEWON TECHNOLOGY."}
-      </p>
-      <p>
-        {ko
-          ? "대원기술은 발전·산업 플랜트 현장에서 요구되는 전기, 기계설비, 비계·구조물, 소방시설 분야와 등록 공장 기반의 제조·납품 역량을 바탕으로 성장해 왔습니다."
-          : "We have grown around the electrical, mechanical, scaffolding and structural, fire-protection, manufacturing, and supply capabilities required at power and industrial plants."}
-      </p>
-      <p>
-        {ko
-          ? "공사의 규모보다 안전과 품질의 기준을 먼저 생각합니다. 착공 전 위험요소를 확인하고, 시공 중 품질을 기록하며, 준공 후 결과까지 책임집니다."
-          : "We place safety and quality before project scale: risks are reviewed before mobilization, quality is documented during execution, and results are followed through to completion."}
-      </p>
-      <p>
-        <strong>
-          {ko
-            ? `${company.name} 대표이사 ${company.representative}`
-            : `${company.englishName} CEO ${company.representative}`}
-        </strong>
-      </p>
+      </section>
     </section>
     <section class="stack-section" aria-label={ko ? "경영 원칙" : "Operating principles"}>
-      <div class="principles">
+      <div class="principles company-principles">
         {principles.map((p, i) => (
           <article data-reveal="up">
             <>
               <span class="value-number">0{i + 1}</span>
+              <svg
+                width="42"
+                height="42"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path
+                  d={
+                    [
+                      "M20 3 35 9v10Q34 30 20 37 6 30 5 19V9Z M12 19l6 6 10-11",
+                      "M13 7H6v29h28V7h-7 M13 4h14v7H13Z M12 23l5 5 11-11",
+                      "M7 30Q2 7 35 5Q36 35 10 31 M4 36L27 13 M17 23v-9 M17 23h10",
+                      "M17 12l-3-3a7 7 0 0 0-10 10l11 11a7 7 0 0 0 10-10l-3-3 M23 28l3 3a7 7 0 0 0 10-10L25 10a7 7 0 0 0-10 10l3 3",
+                    ][i]
+                  }
+                />
+              </svg>
               <p class="small-label">{p.english}</p>
               <h3>{ko ? p.titleKo : p.titleEn}</h3>
               <p>{ko ? p.textKo : p.textEn}</p>

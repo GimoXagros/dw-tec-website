@@ -37,9 +37,6 @@
 .motion-ready .corporate-hero-copy {
   animation: enter 520ms 100ms var(--ease-out) both;
 }
-.motion-ready .corporate-hero-base {
-  animation: enter 520ms 180ms var(--ease-out) both;
-}
 .motion-ready .page-hero:not(.no-motion) h1 {
   animation: title-enter 450ms var(--ease-out) both;
 }
