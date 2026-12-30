@@ -322,24 +322,32 @@
   height: 4px;
   background: var(--blue);
 }
-.business-feature > a {
+.business-actions {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 18px;
+  column-gap: 12px;
   margin-top: auto;
   border-top: 1px solid var(--line);
+}
+.business-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 76px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 650;
 }
-.business-feature > a > span {
-  font-size: 26px;
+.business-actions a:last-child {
+  color: var(--blue);
+}
+.business-actions a > [aria-hidden] {
+  font-size: 21px;
   color: var(--blue);
   transition: transform var(--duration-fast);
 }
-.business-feature > a:is(:hover, :focus-visible) > span {
-  transform: translateX(5px);
+.business-actions a:is(:hover, :focus-visible) > [aria-hidden] {
+  transform: translateX(3px);
 }
 .certification-row {
   display: grid;
@@ -444,7 +452,34 @@
 }
 .partners-section {
   display: grid;
-  gap: 44px;
+  gap: 12px;
+}
+.partners-section .section-heading {
+  margin-bottom: 12px;
+}
+.logo-control {
+  margin-left: auto;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 14px;
+}
+.logo-control:not([hidden]) {
+  display: block;
+}
+.logo-control span:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 96px;
+  min-height: 44px;
+}
+.logo-control:is(:hover, :focus-visible) {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 .organization-logo-marquee {
   width: 100%;
@@ -457,7 +492,12 @@
   width: max-content;
   animation: organization-logo-flow 52s linear infinite;
 }
-.organization-logo-marquee:hover .organization-logo-track,
+@media (hover: hover) {
+  .organization-logo-marquee:hover .organization-logo-track {
+    animation-play-state: paused;
+  }
+}
+.logo-control:has(span:first-child[hidden]) + .organization-logo-marquee .organization-logo-track,
 .organization-logo-marquee:focus-within .organization-logo-track {
   animation-play-state: paused;
 }
@@ -748,8 +788,9 @@
     gap: 10px;
     margin-bottom: 24px;
   }
-  .business-feature > a {
+  .business-actions a {
     min-height: 64px;
+    font-size: 14px;
   }
   .certification-row {
     grid-template-columns: 1fr;
@@ -823,6 +864,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-control:not([hidden]) {
+    display: none;
+  }
   .organization-logo-marquee {
     overflow-x: auto;
     scrollbar-width: thin;

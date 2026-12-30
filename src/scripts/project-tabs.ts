@@ -54,9 +54,10 @@ export function initProjectTabs() {
 function initRecordFilter(panel: HTMLElement) {
   const filter = panel.querySelector<HTMLElement>(".record-filter");
   const input = filter?.querySelector("input");
+  const year = filter?.querySelector("select");
   const reset = filter?.querySelector("button");
   const status = panel.querySelector<HTMLElement>(".filter-status");
-  if (!filter || !input || !reset || !status) return;
+  if (!filter || !input || !year || !reset || !status) return;
   const ko = document.documentElement.lang === "ko";
   const groups = [...panel.querySelectorAll<HTMLElement>(".project-table-wrap")].map((wrap) => ({
     wrap,
@@ -76,26 +77,31 @@ function initRecordFilter(panel: HTMLElement) {
     for (const { wrap, heading, rows } of groups) {
       const before = count;
       for (const { row, text } of rows) {
-        row.hidden = !terms.every((term) => text.includes(term));
+        row.hidden =
+          (year.value !== "" && row.dataset.year !== year.value) ||
+          !terms.every((term) => text.includes(term));
         if (!row.hidden) count++;
       }
       wrap.hidden = before === count;
       if (heading instanceof HTMLHeadingElement) heading.hidden = wrap.hidden;
     }
-    reset.disabled = !input.value;
-    status.textContent = !terms.length
-      ? ""
-      : count
-        ? ko
-          ? `검색 결과 ${count}건`
-          : `${count} matching ${count === 1 ? "entry" : "entries"}`
-        : ko
-          ? "검색 결과가 없습니다. 다른 검색어를 입력해 주세요."
-          : "No results. Try another search.";
+    reset.disabled = !input.value && !year.value;
+    status.textContent =
+      !terms.length && !year.value
+        ? ""
+        : count
+          ? ko
+            ? `검색 결과 ${count}건`
+            : `${count} matching ${count === 1 ? "entry" : "entries"}`
+          : ko
+            ? "검색 결과가 없습니다. 연도나 검색어를 변경해 주세요."
+            : "No results. Try another year or search term.";
   };
   input.addEventListener("input", update);
+  year.addEventListener("change", update);
   reset.addEventListener("click", () => {
     input.value = "";
+    year.value = "";
     update();
     input.focus();
   });

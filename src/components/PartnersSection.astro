@@ -21,6 +21,20 @@ const orderedOrganizations = [...organizations].sort(byOrder);
         : "Compiled from publicly shareable project and collaboration records."}
     </p>
   </div>
+  <button class="logo-control" type="button" hidden>
+    <span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 2h4v12H3zm6 0h4v12H9z" />
+      </svg>
+      {locale === "ko" ? "로고 일시정지" : "Pause logos"}
+    </span>
+    <span hidden>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 1l11 7-11 7z" />
+      </svg>
+      {locale === "ko" ? "로고 재생" : "Play logos"}
+    </span>
+  </button>
   <div class="organization-logo-marquee">
     <div class="organization-logo-track">
       {[false, true].map((isClone) => (
@@ -58,3 +72,15 @@ const orderedOrganizations = [...organizations].sort(byOrder);
     </div>
   </div>
 </section>
+
+<script>
+  const control = document.querySelector<HTMLButtonElement>(".logo-control");
+  if (control) {
+    const [pause, play] = control.querySelectorAll("span");
+    control.hidden = false;
+    control.addEventListener("click", () => {
+      pause.hidden = !pause.hidden;
+      play.hidden = !pause.hidden;
+    });
+  }
+</script>

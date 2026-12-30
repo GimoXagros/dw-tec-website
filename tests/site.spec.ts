@@ -264,6 +264,7 @@ test("reduced motion preserves content without transforms", async ({ page }) => 
   }
   await expect(page.locator(".corporate-hero-image")).toHaveCSS("animation-name", "none");
   await expect(page.locator(".organization-logo-track")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".logo-control")).toBeHidden();
   await expect(page.locator(".organization-logo-list.is-clone")).toHaveCSS("display", "none");
   await expect(page.locator(".hero-caption")).toHaveCount(0);
   await expect(page.locator(".corporate-hero-image")).toHaveAttribute("alt", /산업 플랜트/);
@@ -577,6 +578,53 @@ test("home opens the chosen field and search keeps deliveries separate from cont
     await page.getByRole("tab").nth(3).click();
     await expect(search).toHaveCount(0);
   }
+});
+
+test("mobile service links, logo playback and record years work in both languages", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    viewport: { width: 320, height: 720 },
+  });
+  const page = await context.newPage();
+  for (const base of ["/", "/en/"]) {
+    await page.goto(base);
+    const control = page.locator(".logo-control");
+    const track = page.locator(".organization-logo-track");
+    await control.tap();
+    await expect(track).toHaveCSS("animation-play-state", "paused");
+    await expect(control).toHaveAccessibleName(base === "/" ? "로고 재생" : "Play logos");
+    await control.tap();
+    await expect(track).toHaveCSS("animation-play-state", "running");
+    const links = page.locator(".business-actions a:last-child");
+    await expect(links).toHaveCount(5);
+    await expect(links.nth(3)).toHaveAttribute("href", base + "contact/");
+    await expect(links.last()).toContainText("15");
+    await links.last().tap();
+    await expect(page).toHaveURL(base + "portfolio/#records-manufacturing");
+    const panel = page.getByRole("tabpanel");
+    const year = panel.getByRole("combobox");
+    await year.selectOption("2023");
+    await expect(panel.locator("tbody tr:visible")).toHaveCount(6);
+    await expect(panel.locator("h3:visible")).toHaveCount(1);
+    await expect(panel.getByRole("status")).toContainText("6");
+    await year.selectOption("2026");
+    await expect(panel.locator("tbody tr:visible")).toHaveCount(4);
+    await panel.getByRole("searchbox").fill("KPS");
+    await expect(panel.locator("tbody tr:visible")).toHaveCount(2);
+    await panel.getByRole("button").tap();
+    await expect(year).toHaveValue("");
+    await expect(panel.locator("tbody tr:visible")).toHaveCount(15);
+    await page.getByRole("tab").first().tap();
+    await year.selectOption("2025");
+    const years = await panel.locator("tr:visible .project-year").allTextContents();
+    expect([...new Set(years.map((value) => value.trim()))]).toEqual(["2025"]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
+  }
+  await context.close();
 });
 
 test("portfolio records remain available without JavaScript", async ({ browser }) => {

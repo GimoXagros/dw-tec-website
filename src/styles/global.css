@@ -778,9 +778,20 @@ main:focus {
   margin: 24px 0 14px;
 }
 .record-filter:not([hidden]) {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 8px;
-  width: min(100%, 520px);
+  width: min(100%, 620px);
+}
+.record-filter select {
+  font: inherit;
+  font-size: 16px;
+  color: var(--navy);
+  background: white;
+  padding-inline: 12px;
+  min-height: 48px;
+  border: 1px solid #8599ac;
+  cursor: pointer;
 }
 .record-filter label {
   display: flex;
@@ -792,7 +803,8 @@ main:focus {
   min-width: 0;
   flex: 1;
 }
-.record-filter label:focus-within {
+.record-filter label:focus-within,
+.record-filter select:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 1px;
 }
@@ -983,6 +995,14 @@ main:focus {
   }
   .project-period small {
     grid-column: 2;
+  }
+}
+@media (max-width: 520px) {
+  .record-filter:not([hidden]) {
+    grid-template-columns: 1fr auto;
+  }
+  .record-filter label {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 390px) {
