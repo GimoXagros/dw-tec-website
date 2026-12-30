@@ -16,6 +16,8 @@ const localBusiness = businesses.map((b) => ({
   title: ko ? b.titleKo : b.titleEn,
   summary: ko ? b.summaryKo : b.summaryEn,
   services: ko ? b.servicesKo : b.servicesEn,
+  count: projectRecords[b.slug as ProjectField].length,
+  recordsPath: pathForKey("portfolio", locale) + "#records-" + b.slug,
 }));
 const localCertifications = capabilities.certifications.map((c) => ({
   ...c,
@@ -173,12 +175,23 @@ const localCertifications = capabilities.certifications.map((c) => ({
                   <li>{service}</li>
                 ))}
               </ul>
-              <a
-                href={businessDetailPath(locale, b.slug)}
-                aria-label={`${b.title} ${ko ? "자세히 보기" : "details"}`}
-              >
-                {ko ? "사업 자세히 보기" : "View details"} <span aria-hidden="true">→</span>
-              </a>
+              <div class="business-actions">
+                <a href={businessDetailPath(locale, b.slug)}>
+                  <span class="sr-only">{b.title} </span>
+                  {ko ? "사업 상세" : "Details"} <span aria-hidden="true">→</span>
+                </a>
+                <a href={b.count ? b.recordsPath : pathForKey("contact", locale)}>
+                  <span class="sr-only">{b.title} </span>
+                  {b.count
+                    ? ko
+                      ? `실적 ${b.count}건`
+                      : `${b.count} records`
+                    : ko
+                      ? "시공 문의"
+                      : "Contact us"}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </>
           </article>
         ))}
@@ -247,16 +260,15 @@ const localCertifications = capabilities.certifications.map((c) => ({
       </div>
       <div class="performance-lines" data-reveal="up">
         {localBusiness.map((b) => {
-          const rows = projectRecords[b.slug as ProjectField];
           return (
-            <a href={pathForKey("portfolio", locale) + "#records-" + b.slug}>
+            <a href={b.recordsPath}>
               <TechnicalMark kind={b.slug} />
               <h3>{b.title}</h3>
               <span>
-                {rows.length
+                {b.count
                   ? ko
-                    ? rows.length + "건"
-                    : rows.length + " entries"
+                    ? b.count + "건"
+                    : b.count + " entries"
                   : ko
                     ? "공개 내역 없음"
                     : "No public entries"}

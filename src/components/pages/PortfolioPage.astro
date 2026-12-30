@@ -10,6 +10,10 @@ interface Props {
 }
 const { locale } = Astro.props;
 const ko = locale === "ko";
+const filterYear = (record: (typeof projectRecords)[ProjectField][number]) =>
+  record.basis === "contract" || record.basis === "delivery"
+    ? Number(record.period.slice(0, 4))
+    : record.reportYear;
 const workMonths = (period: string) => {
   const months = period.replace(/(\d{4}\.\d{2})\.\d{2}/g, "$1").split(" – ");
   return months.length === 2 && months[0] === months[1] ? months[0] : months.join(" – ");
@@ -58,6 +62,7 @@ const tabNames = ko
       </p>
       {businesses.map((b, i) => {
         const records = projectRecords[b.slug as ProjectField];
+        const years = [...new Set(records.map(filterYear))].sort((a, b) => b - a);
         const manufacturing = b.slug === "manufacturing";
         const hasCompleted = records.some((record) => record.basis === "completion");
         const tableGroups = manufacturing
@@ -109,8 +114,8 @@ const tabNames = ko
                 <p class="project-basis">
                   {manufacturing
                     ? ko
-                      ? "납품 완료 내역과 계약 내역을 구분합니다. 계약 내역의 기간은 계약일–납품기한입니다."
-                      : "Completed deliveries are listed separately from contracts. Contract periods run from contract date to delivery deadline."
+                      ? "납품 완료 내역은 납품연도, 계약 내역은 계약연도로 조회합니다. 계약 기간은 계약일–납품기한입니다."
+                      : "Filter deliveries by delivery year and contracts by signing year. Contract periods run from signing to the delivery deadline."
                     : hasCompleted
                       ? ko
                         ? "2026년은 준공 기준, 이전 연도는 연도별 신고 실적 기준입니다."
@@ -143,6 +148,12 @@ const tabNames = ko
                         placeholder={ko ? "내역·발주처·연도" : "Scope, client, year"}
                       />
                     </label>
+                    <select aria-label={ko ? "기준연도 선택" : "Filter by year"}>
+                      <option value="">{ko ? "전체 연도" : "All years"}</option>
+                      {years.map((year) => (
+                        <option value={year}>{ko ? year + "년" : year}</option>
+                      ))}
+                    </select>
                     <button type="button" disabled>
                       {ko ? "초기화" : "Reset"}
                     </button>
@@ -221,7 +232,7 @@ const tabNames = ko
                         </thead>
                         <tbody>
                           {rows.map((record) => (
-                            <tr data-basis={record.basis}>
+                            <tr data-basis={record.basis} data-year={filterYear(record)}>
                               {!manufacturing && (
                                 <td
                                   class="project-year"
