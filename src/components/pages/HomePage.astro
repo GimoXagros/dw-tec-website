@@ -54,29 +54,28 @@ const localCertifications = capabilities.certifications.map((c) => ({
       />
     </picture>
     <div class="container corporate-hero-content">
-      <p class="corporate-kicker">DAEWON TECHNOLOGY</p>
-      <h1 id="hero-title">
-        <span class="hero-line">{ko ? "발전·산업 플랜트" : "Power & industrial plants"}</span>
-        <span class="hero-line">{ko ? "시공과 정비" : "Construction & maintenance"}</span>
-      </h1>
-      <p class="corporate-hero-copy">
-        {ko
-          ? "전기·기계·비계·소방 공사부터 울진 공장의 설비 부품 제작과 납품까지 대원기술이 수행합니다."
-          : "We handle electrical, mechanical, scaffolding and fire protection work, and make and supply components from our Uljin factory."}
-      </p>
-      <div class="hero-actions">
-        <a class="button button-light" href={pathForKey("portfolio", locale)}>
-          {ko ? "수행실적 보기" : "View projects"} <span aria-hidden="true">→</span>
-        </a>
-        <a class="hero-inquiry" href={pathForKey("contact", locale)}>
-          {ko ? "프로젝트 문의" : "Project inquiry"} <span aria-hidden="true">→</span>
-        </a>
+      <div>
+        <p class="corporate-kicker">DAEWON TECHNOLOGY</p>
+        <h1 id="hero-title">
+          <span class="hero-line">{ko ? "기술로 연결하고," : "Engineering Trust."}</span>
+          <span class="hero-line">{ko ? "신뢰로 완성합니다." : "Delivering Excellence."}</span>
+        </h1>
       </div>
-    </div>
-    <div class="container corporate-hero-base">
-      <a class="scroll-cue" href="#intro-title">
-        {ko ? "대원기술 소개" : "About DW-TEC"} <span aria-hidden="true">↓</span>
-      </a>
+      <div class="hero-brief">
+        <p class="corporate-hero-copy">
+          {ko
+            ? "대원기술은 발전·산업 플랜트의 전기·기계·비계·소방 공사와 울진 공장의 설비 부품 제작·납품을 함께 수행합니다."
+            : "We build and maintain power and industrial plants, and manufacture and supply components from our Uljin factory."}
+        </p>
+        <div class="hero-actions">
+          <a class="button button-dark" href={pathForKey("portfolio", locale)}>
+            {ko ? "수행실적 보기" : "View projects"} <span aria-hidden="true">→</span>
+          </a>
+          <a class="hero-inquiry" href={pathForKey("contact", locale)}>
+            {ko ? "프로젝트 문의" : "Project inquiry"} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
   <nav class="business-shortcuts" aria-label={ko ? "핵심 사업 바로가기" : "Business shortcuts"}>

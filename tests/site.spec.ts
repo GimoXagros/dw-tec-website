@@ -170,6 +170,48 @@ test.describe("touch layouts", () => {
   });
 });
 
+test("company facts and service panels work without client scripts", async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 375, height: 812 },
+  });
+  const page = await context.newPage();
+  for (const base of ["/", "/en/"]) {
+    await page.goto(base + "company/");
+    await expect(page.locator(".profile-metrics dd")).toHaveText(["2022", "5", "3", "210㎡"]);
+    await expect(page.locator(".company-principles article")).toHaveCount(4);
+    await page.goto(base + "business/");
+    const services = page.locator(".service-box");
+    await expect(services).toHaveCount(5);
+    for (const [i, slug] of [
+      "electrical",
+      "mechanical",
+      "scaffolding",
+      "fire-protection",
+      "manufacturing",
+    ].entries()) {
+      const box = services.nth(i);
+      const trigger = box.locator("summary");
+      await trigger.press("Enter");
+      await expect(box.locator(".drawing")).toBeVisible();
+      await expect(box.locator(".service-links a").first()).toHaveAttribute(
+        "href",
+        base + "business/" + slug + "/",
+      );
+      await expect(box.locator(".service-links a").last()).toHaveAttribute(
+        "href",
+        base + (i === 3 ? "contact/" : "portfolio/#records-" + slug),
+      );
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        375,
+      );
+      await trigger.press("Space");
+      await expect(box.locator(".service-content")).toBeHidden();
+    }
+  }
+  await context.close();
+});
+
 test("mobile menu keyboard, close and navigation", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");

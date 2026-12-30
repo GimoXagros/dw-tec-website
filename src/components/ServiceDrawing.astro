@@ -1,0 +1,140 @@
+---
+interface Props {
+  kind: string;
+  label: string;
+}
+const { kind, label } = Astro.props;
+---
+
+<div class="drawing" aria-hidden="true">
+  <svg
+    viewBox="0 0 480 290"
+    fill="none"
+    stroke="#bdeaff"
+    stroke-width="1.6"
+    stroke-linejoin="round"
+  >
+    <path
+      d="M24 54H456 M24 238H456 M80 26V264 M400 26V264"
+      stroke="#73c6f5"
+      stroke-opacity=".38"
+      stroke-dasharray="6 6"
+    />
+    <path d="M68 54H92M80 42V66 M388 238H412M400 226V250" stroke="#60d4ff" />
+    {kind === "electrical" &&
+      [0, 1, 2].map((i) => (
+        <g
+          transform={`translate(28 21) scale(.89) translate(${109 + 70 * i} ${80 - 16 * i}) skewY(-13)`}
+        >
+          <path d="M0 0 L50 -16 H120 L70 0Z" fill="#1f5272" />
+          <path d="M70 0L120 -16V145L70 161Z" fill="#103956" />
+          <path d="M0 0H70V161H0Z" fill="#124466" />
+          <path d="M5 6H65V85H5Z M5 90H65V155H5Z M57 56V71M57 103V118" />
+          <path
+            d="M14 14H40V33H14Z M14 43h4m6 0h4m6 0h4M16 132h34m-34 6h34m-34 6h34"
+            stroke="#61dfff"
+            stroke-width="2.5"
+          />
+        </g>
+      ))}
+    {kind === "mechanical" && (
+      <g transform="rotate(-12 240 145)">
+        <path d="M85 138H395V196H85" fill="#154467" />
+        <ellipse cx="85" cy="167" rx="13" ry="29" fill="#0b2948" />
+        <ellipse cx="395" cy="167" rx="13" ry="29" fill="#22567a" />
+        {[155, 305].map((x) => (
+          <g transform={`translate(${x} 167)`}>
+            <path d="M0 -45H18A19 45 0 0 1 18 45H0" fill="#154467" />
+            <ellipse rx="19" ry="45" fill="#194f70" />
+            <ellipse rx="12" ry="29" fill="#0b2948" />
+            <path d="M0 -34v-6M0 34v6M-15 0v-5M15 0v-5" stroke-width="4" />
+          </g>
+        ))}
+        <path d="M197 137L223 106V94H257V106L283 137V196Q240 229 197 196Z" fill="#1e5377" />
+        <path d="M215 94H265V105H215Z M236 94V57H244V94M205 132H275 M205 198H275" />
+        <g stroke="#63dbff" stroke-width="3">
+          <ellipse cx="240" cy="57" rx="50" ry="14" />
+          <path d="M190 57H290 M240 43V71" />
+        </g>
+      </g>
+    )}
+    {kind === "scaffolding" && (
+      <g transform="translate(140 101) scale(.74) skewY(-12)">
+        {[0, 62, 124, 186].map((y) => (
+          <g transform={`translate(0 ${y})`}>
+            <path d="M0 0H198L267 -23H69Z" fill="#1e5274" />
+            <path d="M0 0V6H198L267 -17V-23 M198 0V6" />
+          </g>
+        ))}
+        {[0, 99, 198].map((x) => (
+          <path
+            transform={`translate(${x} 0)`}
+            d="M0 -28V199m-9 0h18 M69 -51V176m-9 0h18 M0 -24L69 -47"
+          />
+        ))}
+        <path
+          d="M0 -24H198M69 -47H267 M0 6L99 62 198 6 267 39M0 62L99 6 198 62 267 -17M0 68L99 124 198 68 267 101M0 124L99 68 198 124 267 45M0 130L99 186 198 130 267 163M0 186L99 130 198 186 267 107"
+          stroke="#69d8ff"
+        />
+      </g>
+    )}
+    {kind === "fire-protection" && (
+      <g>
+        <path d="M95 48H385V85H95Z M211 85V99H269V85" fill="#1e5274" />
+        <ellipse cx="95" cy="66.5" rx="10" ry="18.5" fill="#0b2948" />
+        <ellipse cx="385" cy="66.5" rx="10" ry="18.5" fill="#235879" />
+        <path
+          d="M203 99H277V112H203Z M209 112V137Q209 162 236 169V184H244V169Q271 162 271 137V112H260V138Q260 151 240 158Q220 151 220 138V112Z"
+          fill="#235879"
+        />
+        <path d="M210 184H270V190H210Z M216 190V196M228 190V196M240 190V196M252 190V196M264 190V196" />
+        <g stroke="#62deff" stroke-width="3">
+          <path d="M240 113Q224 138 240 156Q256 138 240 113Z" />
+          {[-3, -2, -1, 0, 1, 2, 3].map((i) => (
+            <path
+              d={`M${240 + i * 11} 203l${i * 31} ${48 - Math.abs(i) * 7}`}
+              stroke-dasharray="9 7"
+            />
+          ))}
+        </g>
+      </g>
+    )}
+    {kind === "manufacturing" && (
+      <g transform="translate(240 148) rotate(-13) scale(1 .7)">
+        <path d="M-119 0V40A119 119 0 0 0 119 40V0" fill="#163f5d" />
+        <circle r="119" fill="#235575" />
+        <circle r="111" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <circle transform={`rotate(${i * 30})`} cx="93" r="10" fill="#082847" />
+        ))}
+        <path d="M-65 0V-73H65V0A65 65 0 0 1 -65 0" fill="#154464" />
+        <circle cy="-73" r="65" fill="#22648b" />
+        <circle cy="-73" r="51" fill="#0b2948" stroke="#68dcff" stroke-width="3" />
+        <path d="M-143 -73H143M0 -160V169" stroke-dasharray="8 6" stroke="#68dcff" />
+      </g>
+    )}
+  </svg>
+  <span>{label}</span>
+</div>
+<style>
+  .drawing {
+    position: relative;
+    background-color: #0b2948;
+    background-image:
+      linear-gradient(#74b9ed10 1px, transparent 1px),
+      linear-gradient(90deg, #74b9ed10 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #bdeaff;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  span {
+    position: absolute;
+    left: 4%;
+    bottom: 5%;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+</style>

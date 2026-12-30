@@ -1,119 +1,82 @@
 /* Homepage composition. Shared tokens and components live in global.css. */
-.corporate-hero {
-  position: relative;
-  isolation: isolate;
-  min-height: clamp(540px, 73svh, 840px);
-  color: #fff;
-  background: var(--navy);
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
 .corporate-hero picture {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
+  display: block;
+  height: clamp(275px, 40svh, 520px);
+  overflow: hidden;
+  background: var(--navy);
 }
 .corporate-hero-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 54%;
-}
-.corporate-hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #031c35e8, #041b3385 45%, #041b330a 82%),
-    linear-gradient(0deg, #041a31a1, transparent 40%);
+  object-position: 66% 46%;
 }
 .corporate-hero-content {
-  padding-block: 76px 112px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  gap: 5vw;
+  padding-block: clamp(40px, 4vw, 72px);
 }
 .corporate-kicker {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 13px;
-  letter-spacing: 0.15em;
-  font-weight: 650;
-  color: #cbecff;
-  margin-bottom: 24px;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 20px;
 }
 .corporate-kicker::before {
   content: "";
-  width: 32px;
-  height: 3px;
-  background: #58d0ff;
+  width: 24px;
+  height: 13px;
+  transform: skewX(-28deg);
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px);
 }
 .corporate-hero h1 {
-  font-size: clamp(46px, 5.45vw, 92px);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-  font-weight: 700;
+  font-size: clamp(38px, 5vw, 80px);
+  line-height: 1.13;
+  letter-spacing: -0.05em;
+  color: var(--navy);
 }
 .corporate-hero:lang(en) h1 {
-  font-size: clamp(33px, 3.95vw, 74px);
+  font-size: clamp(32px, 4.35vw, 68px);
 }
 .hero-line {
   display: block;
-  text-wrap: balance;
 }
 .hero-line + .hero-line {
-  color: #99e1ff;
+  color: var(--blue);
 }
 .corporate-hero-copy {
-  max-width: 26em;
-  text-wrap: pretty;
-  font-size: clamp(17px, 1.4vw, 21px);
+  color: var(--muted);
+  max-width: 27em;
+  font-size: clamp(17px, 1.35vw, 21px);
   line-height: 1.65;
-  color: #f1f7fc;
-  margin: 24px 0 32px;
+  text-wrap: pretty;
+  margin-bottom: 24px;
 }
 .hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 32px;
+  gap: 28px;
 }
 .hero-inquiry {
+  font-size: 16px;
   font-weight: 600;
-  border-bottom: 1px solid #9dc5dc;
+  border-bottom: 1px solid var(--blue);
   padding-block: 12px;
 }
 .hero-inquiry span {
-  margin-left: 24px;
-  display: inline-block;
-  transition: transform var(--duration-fast);
+  margin-left: 16px;
+  color: var(--blue);
 }
-.hero-inquiry:is(:hover, :focus-visible) span {
-  transform: translateX(5px);
+.hero-inquiry:hover {
+  color: var(--blue);
 }
-.corporate-hero-base {
-  position: absolute;
-  bottom: 28px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  font-size: 12px;
-  color: #e4edf3;
-}
-.scroll-cue {
-  display: flex;
-  gap: 22px;
-  align-items: center;
-  font-size: 14px;
-  padding-block: 8px;
-}
-.scroll-cue span {
-  font-size: 24px;
-}
-.corporate-hero a:focus-visible,
 .performance-section a:focus-visible,
 .business-shortcuts a:focus-visible {
   outline-color: #8cdefa;
@@ -594,11 +557,6 @@
   }
 }
 @media (max-width: 1023px) {
-  .corporate-hero::before {
-    background:
-      linear-gradient(90deg, #041a31e0, #041a317a),
-      linear-gradient(0deg, #041a31af, transparent 90%);
-  }
   .business-shortcut-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -647,36 +605,35 @@
   .organization-logo-link img {
     height: 58px;
   }
-  .corporate-hero {
-    min-height: clamp(480px, 70svh, 660px);
-  }
-  .corporate-hero-image {
-    object-position: 67% center;
+  .corporate-hero picture {
+    height: clamp(128px, 26svh, 265px);
   }
   .corporate-hero-content {
-    padding-block: clamp(32px, 7svh, 68px) 88px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 28px;
   }
   .corporate-kicker {
     font-size: 11px;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
   }
   .corporate-hero h1 {
-    font-size: clamp(32px, 9.4vw, 54px);
-    line-height: 1.2;
+    font-size: clamp(30px, 9.2vw, 48px);
   }
   .corporate-hero:lang(en) h1 {
-    font-size: clamp(25px, 7.5vw, 42px);
+    font-size: clamp(26px, 7.8vw, 45px);
   }
   .corporate-hero-copy {
     font-size: 16px;
-    margin-block: 22px 26px;
-    max-width: 23em;
+    line-height: 1.55;
+    margin-bottom: 18px;
   }
   .hero-actions {
-    gap: clamp(12px, 4vw, 20px);
+    gap: 16px;
   }
   .hero-actions .button {
-    padding: 8px 12px;
+    padding: 6px 12px;
+    min-height: 48px;
     gap: 10px;
     font-size: 14px;
   }
@@ -685,12 +642,6 @@
   }
   .hero-inquiry span {
     margin-left: 6px;
-  }
-  .corporate-hero-base {
-    bottom: 14px;
-  }
-  .scroll-cue {
-    gap: 12px;
   }
   .business-shortcut-grid {
     grid-template-columns: 1fr;
@@ -833,33 +784,56 @@
   }
 }
 
-@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
-  .corporate-hero {
-    min-height: 0;
+@media (max-height: 630px) and (max-width: 767px) {
+  .corporate-hero picture {
+    height: 116px;
   }
   .corporate-hero-content {
-    padding-block: 20px 76px;
+    padding-block: 18px;
+    gap: 12px;
+  }
+  .corporate-kicker {
+    margin-bottom: 10px;
+  }
+  .corporate-hero-copy {
+    margin-bottom: 10px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .corporate-hero {
+    display: flex;
+  }
+  .corporate-hero picture {
+    width: 32%;
+    height: auto;
+    position: relative;
+  }
+  .corporate-hero-image {
+    position: absolute;
+  }
+  .corporate-hero-content {
+    width: 68%;
+    padding: 18px 22px;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
   .corporate-kicker {
     display: none;
   }
   .corporate-hero h1 {
-    font-size: 32px;
-  }
-  .corporate-hero:lang(en) h1 {
     font-size: 28px;
   }
+  .corporate-hero:lang(en) h1 {
+    font-size: 24px;
+  }
   .corporate-hero-copy {
-    max-width: 29em;
-    font-size: 16px;
-    line-height: 1.5;
-    margin-block: 12px 16px;
+    font-size: 15px;
+    margin-bottom: 12px;
   }
   .hero-actions .button {
-    padding-block: 8px;
-  }
-  .corporate-hero-base {
-    bottom: 8px;
+    padding: 5px 12px;
+    min-height: 46px;
+    gap: 12px;
   }
 }
 
